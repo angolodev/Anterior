@@ -655,3 +655,5 @@ function atualizarBoleto() {
       qrPlaceholder.style.display = 'block';
     }
   }
+}
+
