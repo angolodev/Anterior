@@ -267,13 +267,17 @@ function atualizarBoleto() {
   // Atualiza Copia e Cola e desenha o QR Code
   document.getElementById('viewPayload').innerText = pixCode || 'Cole o código Pix Copia e Cola do seu banco no formulário...';
 
-  if (!qrImagemManual) {
+    if (!qrImagemManual) {
     const qrImg = document.getElementById('qrImage');
     const qrPlaceholder = document.getElementById('qrPlaceholder');
 
-    if (pixCode && typeof QRious !== 'undefined') {
-      const qr = new QRious({ value: pixCode, size: 150, level: 'M' });
-      qrImg.src = qr.toDataURL();
+    if (pixCode) {
+      if (typeof QRious !== 'undefined') {
+        const qr = new QRious({ value: pixCode, size: 150, level: 'M' });
+        qrImg.src = qr.toDataURL();
+      } else {
+        qrImg.src = `https://qrserver.com{encodeURIComponent(pixCode)}`;
+      }
       qrImg.style.display = 'block';
       qrPlaceholder.style.display = 'none';
     } else {
