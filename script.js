@@ -637,12 +637,17 @@ function atualizarBoleto() {
 
   document.getElementById('viewPayload').innerText = pixCode || 'Cole o código Pix Copia e Cola do seu banco no formulário...';
 
-  if (!qrImagemManual) {
+    if (!qrImagemManual) {
     const qrImg = document.getElementById('qrImage');
     const qrPlaceholder = document.getElementById('qrPlaceholder');
 
     if (pixCode) {
-      qrImg.src = QRGenerator.toDataURL(pixCode, 160);
+      const qr = new QRious({
+        value: pixCode,
+        size: 160,
+        level: 'M'
+      });
+      qrImg.src = qr.toDataURL();
       qrImg.style.display = 'block';
       qrPlaceholder.style.display = 'none';
     } else {
@@ -650,4 +655,3 @@ function atualizarBoleto() {
       qrPlaceholder.style.display = 'block';
     }
   }
-}
