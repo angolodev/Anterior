@@ -618,6 +618,7 @@ function atualizarBoleto() {
   const description = document.getElementById('description').value.trim();
   const pixCode = document.getElementById('bankPixCode').value.trim();
 
+
   document.getElementById('viewMerchant').innerText = merchantName || 'Nome do Recebedor';
   document.getElementById('viewMerchantDoc').innerText = merchantDoc || '-';
   document.getElementById('viewPixKey').innerText = pixKey || '-';
