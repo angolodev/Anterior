@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gerador de Cobrança Pix</title>
   <link rel="stylesheet" href="estilo.css">
+  <script src="https://cloudflare.com"></script>
 </head>
 <body>
 
@@ -16,7 +17,8 @@
     <div class="csv-box">
       <div class="group">
         <label>1. Carregar Planilha de Clientes (.CSV)</label>
-        <input type="file" id="csvInput" accept=".csv">
+        <input type="file" id="csvInput" accept=".csv" onchange="carregarCSV(this)">
+        <small id="statusCsv" style="color: #16a34a; font-weight: bold; display: block; margin-top: 4px;"></small>
       </div>
       <div class="group">
         <label>2. Buscar Cliente por Nome</label>
@@ -32,28 +34,28 @@
 
     <div class="group">
       <label>Trocar Logotipo (Padrão: logo_gostinho.jpeg)</label>
-      <input type="file" id="logoInput" accept="image/*">
+      <input type="file" id="logoInput" accept="image/*" onchange="carregarImagem(this, 'logoPreview')">
     </div>
 
     <div class="group">
       <label>Sua Chave Pix</label>
-      <input type="text" id="pixKey" placeholder="Ex: 84994511294">
+      <input type="text" id="pixKey" placeholder="Ex: 84994511294" oninput="gerarPixAutomatico()">
     </div>
 
     <div class="row">
       <div class="group">
         <label>Seu Nome / Empresa</label>
-        <input type="text" id="merchantName" placeholder="Ex: Gostinho de Minas">
+        <input type="text" id="merchantName" value="Gostinho de Minas" placeholder="Ex: Gostinho de Minas" oninput="gerarPixAutomatico()">
       </div>
       <div class="group">
         <label>Sua Cidade</label>
-        <input type="text" id="merchantCity" value="Parnamirim">
+        <input type="text" id="merchantCity" value="Parnamirim" oninput="gerarPixAutomatico()">
       </div>
     </div>
 
     <div class="group">
       <label>Seu CPF ou CNPJ (Opcional)</label>
-      <input type="text" id="merchantDoc" placeholder="000.000.000-00">
+      <input type="text" id="merchantDoc" placeholder="000.000.000-00" oninput="atualizarBoleto()">
     </div>
 
     <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
@@ -61,45 +63,45 @@
     <div class="row">
       <div class="group">
         <label>Valor da Cobrança (R$)</label>
-        <input type="number" id="amount" step="0.01" placeholder="0.00">
+        <input type="number" id="amount" step="0.01" placeholder="0.00" oninput="gerarPixAutomatico()">
       </div>
       <div class="group">
         <label>Data de Vencimento</label>
-        <input type="date" id="dueDate">
+        <input type="date" id="dueDate" oninput="atualizarBoleto()">
       </div>
     </div>
 
     <div class="row">
       <div class="group">
         <label>Nome do Cliente (Pagador)</label>
-        <input type="text" id="payerName" placeholder="Nome do Cliente">
+        <input type="text" id="payerName" placeholder="Nome do Cliente" oninput="atualizarBoleto()">
       </div>
       <div class="group">
         <label>CPF / CNPJ do Cliente</label>
-        <input type="text" id="payerDoc" placeholder="Opcional">
+        <input type="text" id="payerDoc" placeholder="Opcional" oninput="atualizarBoleto()">
       </div>
     </div>
 
     <div class="group">
       <label>Endereço do Cliente</label>
-      <input type="text" id="payerAddress" placeholder="Rua, Número, Bairro - Cidade/UF">
+      <input type="text" id="payerAddress" placeholder="Rua, Número, Bairro - Cidade/UF" oninput="atualizarBoleto()">
     </div>
 
     <div class="group">
       <label>Descrição / Referência do Pedido</label>
-      <textarea id="description" rows="2" placeholder="Ex: Pedido pão de queijo"></textarea>
+      <textarea id="description" rows="2" placeholder="Ex: Pedido pão de queijo" oninput="atualizarBoleto()"></textarea>
     </div>
 
     <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
 
     <div class="group">
       <label>Cole o Pix Copia e Cola do App do Banco (Gera o QR Code)</label>
-      <textarea id="bankPixCode" class="mono" rows="3" placeholder="Cole aqui o código 000201... gerado no app do seu banco"></textarea>
+      <textarea id="bankPixCode" class="mono" rows="3" placeholder="Cole aqui o código 000201... gerado no app do seu banco" oninput="processarPixManual()"></textarea>
     </div>
 
     <div class="group">
       <label>Ou envie a imagem do QR Code do Banco (Opcional)</label>
-      <input type="file" id="qrFileInput" accept="image/*">
+      <input type="file" id="qrFileInput" accept="image/*" onchange="carregarQrManual(this)">
     </div>
 
     <button type="button" class="btn-print" onclick="window.print()">Imprimir / Salvar em PDF</button>
@@ -193,5 +195,3 @@
 <script src="script.js"></script>
 </body>
 </html>
-
-
